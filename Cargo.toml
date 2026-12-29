@@ -1,0 +1,34 @@
+[package]
+name = "qidi"
+version = "6.0.0"
+edition = "2024"
+publish = false
+license-file = "LICENSE"
+
+[dependencies]
+axum-server = { version = "0.8", features = ["tls-rustls-no-provider"] }
+rustls = { version = "0.23", default-features=false, features=["ring","std","tls12"] }
+argon2 = "0.5"
+axum = "0.8"
+chrono = "0.4"
+rand = "0.8"
+rusqlite = { version = "0.37", features = ["bundled","backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal","sync","process","time","io-util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+tokio-stream = {version="0.1", features=["sync"]}
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+strip = "symbols"
+
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

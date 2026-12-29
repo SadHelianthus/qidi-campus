@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 116" fill="none">
+  <defs>
+    <linearGradient id="wing" x2=".7" y2="1"><stop stop-color="#a6dfff"/><stop offset="1" stop-color="#007aff"/></linearGradient>
+    <linearGradient id="tail" x2="1" y2=".75"><stop stop-color="#478fff"/><stop offset=".9" stop-color="#443ed7"/></linearGradient>
+    <linearGradient id="fold" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#1b3c8e"/><stop offset="1" stop-color="#79a8ff"/></linearGradient>
+    <linearGradient id="glint" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#9269ff"/><stop offset="1" stop-color="#bd98fa"/></linearGradient>
+  </defs>
+  <path d="M5 90C25 73 57 68 65 80 75 99 33 103 46 79 55 62 69 82 101 65" stroke="#86a8dc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <path d="M74 52Q68 49 76 46L165 14Q171 12 169 19L143 93Q141 100 136 95L115 73 103 83Q99 86 99 80L98 61Z" fill="url(#wing)"/>
+  <path d="M98 61L166 15 110 69 103 83Q99 86 99 80Z" fill="url(#fold)"/>
+  <path d="M102 83L110 68 119 71 104 83Z" fill="#7793ff"/>
+  <path d="M109 68L168 15Q170 16 168 22L143 94Q141 100 136 95Z" fill="url(#tail)"/>
+  <path d="M99 61L165 17M110 68L167 16" stroke="#cdf6ff" stroke-linecap="round" stroke-width="1.4"/>
+  <path d="m182 57 3-9 3 9 9 3-9 3-3 9-3-9-9-3Zm-93-36 2-7 2 7 7 2-7 2-2 7-2-7-7-2Z" fill="url(#glint)"/>
+  <path d="m194 42 1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5Z" fill="#478fff"/>
+</svg>

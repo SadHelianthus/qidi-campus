@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 194" fill="none" stroke="#ffeac2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="arch" d="M0 0v-21a6 6 0 0 1 12 0V0m-10 0v-21a4 4 0 0 1 8 0V0m-8-19h8M6 0v-19"/>
+    <g id="bay">
+      <use href="#arch"/><use href="#arch" x="17"/><use href="#arch" x="34"/><use href="#arch" x="51"/>
+      <path d="M-3-32h71M-4-35h72M-4-48h72M-3-46h70M-3-32v32m69-32v32"/>
+      <path d="M3-37v-7h6v7zm17 0v-7h6v7zm17 0v-7h6v7zm17 0v-7h6v7z"/>
+    </g>
+    <path id="tree" d="M0 0v-21m0 14q-13-5-6-14Q-7-27 0-35q7 8 6 14Q13-12 0-7Zm-1-8-3-5m5 9 4-6"/>
+    <path id="bird" d="M0 0q4 0 7 4 2-6 9-7"/>
+  </defs>
+  <g opacity=".5">
+    <path d="M0 134q40-45 86-36t106 0Q242 86 282 103T420 66M0 151Q83 83 165 118T420 95M0 100Q60 67 135 90T265 86M0 169q91-79 196-34"/>
+    <path d="M25 65q63 37 118-4t102-25" stroke-dasharray="3 5"/>
+    <path d="m243 30 22 6-24 11 4-9 13-2-14-1z"/>
+    <use href="#bird" x="170" y="40"/><use href="#bird" x="192" y="30"/><use href="#bird" x="199" y="45"/>
+    <circle cx="348" cy="68" r="34"/>
+  </g>
+  <g transform="translate(264 171)" stroke-width="1.25">
+    <path d="M0 0v-88L22-120 44-88V0M22-127v8M-4-88l26-32 26 32zm0 0v4h52v-4m-35 0 9-31 9 31M0-81h44M0-42h44M0-45h44M-2-38h48v3H-2z"/>
+    <circle cx="22" cy="-63" r="13"/><circle cx="22" cy="-63" r="11"/>
+    <path d="m15-68 7 5 4-8M10 0v-19a12 12 0 0 1 24 0V0M14 0v-19a8 8 0 0 1 16 0V0M14-18h16M22-18V0M5-36V0m34-36V0M5-80v30m34-30v30"/>
+    <use href="#bay" x="-68"/><use href="#bay" x="-139"/><use href="#bay" x="48"/><use href="#bay" x="119"/>
+    <path d="M-145-48l12-13H0m44 0h120m-304 15v46M-143 0H169M-148 4H162m-310 3h120m49 0h111"/>
+  </g>
+  <use href="#tree" x="91" y="171"/><use href="#tree" x="110" y="171"/><use href="#tree" x="75" y="171"/>
+  <path opacity=".75" d="M0 171h124M56 175h61M22 180h38m70 3h73m41 0h76M150 187h20m10 0h68"/>
+</svg>

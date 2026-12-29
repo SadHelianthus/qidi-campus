@@ -1,0 +1,47 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      TZ: Asia/Shanghai
+      RUSTUP_TOOLCHAIN: stable
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check tracked files for accidental private data
+        run: python3 scripts/check-public.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          npm install --global pnpm@11.25.0
+      - name: Run Rust tests
+        run: cargo test --locked
+      - name: Build web and server from lockfiles
+        run: ./scripts/build.sh
+      - name: Install headless Chromium and Chinese fonts
+        working-directory: web
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Check routes, campus models and browser flows on disposable databases
+        run: ./scripts/test-v5.sh

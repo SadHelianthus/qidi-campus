@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 246" fill="none">
+  <defs>
+    <linearGradient id="cap" x1=".21" y1=".88" x2=".8" y2=".18"><stop stop-color="#C7E7FF"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#C2EBFE"/></linearGradient>
+    <linearGradient id="face" x1=".1" y1=".06" x2=".72" y2=".94"><stop stop-color="#FEFEFF"/><stop offset=".5" stop-color="#B9DBFF"/><stop offset="1" stop-color="#6DA5F1"/></linearGradient>
+    <linearGradient id="side" x1=".29" y1=".9" x2=".73" y2=".12"><stop stop-color="#5797EF"/><stop offset=".52" stop-color="#8ABEF8"/><stop offset="1" stop-color="#B8EEFF"/></linearGradient>
+    <linearGradient id="tape" x1=".89" y1=".1" x2=".15" y2=".9"><stop stop-color="#84D8FD"/><stop offset=".56" stop-color="#4488FE"/><stop offset="1" stop-color="#1457DD"/></linearGradient>
+    <linearGradient id="shine" x1=".89" y1=".1" x2=".15" y2=".9"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset=".65" stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#071F80" stop-opacity=".65"/><stop offset="1" stop-color="#243F98" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse fill="url(#shadow)" cx="125" cy="205" rx="105" ry="32"/>
+  <g transform="rotate(8 125 125)">
+    <g stroke="#8CC4FF" stroke-linejoin="round" stroke-width="1.5">
+      <path d="M43 80Q43 73 50 71L118 42Q125 39 132 42L201 71Q208 73 208 80V156Q208 163 201 166L133 199Q125 203 117 199L50 166Q43 163 43 156Z" fill="url(#side)"/>
+      <path d="M43 77Q46 73 50 71L118 42Q125 39 132 42L201 71Q207 73 208 77L126 113Z" fill="url(#cap)"/>
+      <path d="M43 77L126 113L125 201Q121 201 117 199L50 166Q43 163 43 156Z" fill="url(#face)"/>
+      <path d="M140 46L56 83V117L61 116L66 121L71 120L76 125V91L159 54Z" fill="url(#tape)" stroke="#449AEE"/>
+      <path d="M121 111L47 78M126 117V198M130 111L205 78M45 81V153Q45 161 52 164L117 196M47 76L119 44Q125 41 131 44L203 75M206 82V153Q206 161 200 164L132 197" stroke="url(#shine)" stroke-linecap="round"/>
+      <path d="M58 88V113M59 82L140 48L156 54" stroke="#fff" stroke-opacity=".46"/>
+    </g>
+    <path d="M155 125L193 108L193 143L155 161Z" fill="#FFF" fill-opacity=".75"/>
+    <g stroke="#4976C9" stroke-width="2.5" stroke-opacity=".58"><path d="M161 131V145M166 129V143M171 127V141M174 125V139M180 122V136M184 120V134M188 118V132"/></g>
+    <path d="M57 149L81 161M57 155L69 161" stroke="#3B61D9" stroke-width="2.8" stroke-linecap="round" opacity=".55"/>
+  </g>
+  <path d="M34 119L36 128L45 130L36 132L34 141L32 132L23 130L32 128ZM188 31L190 38L197 40L190 42L188 49L186 42L179 40L186 38Z" fill="#fff"/>
+</svg>

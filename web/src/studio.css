@@ -1,0 +1,117 @@
+:root[data-palette]:not([data-palette='blue']) {
+  --brand: var(--chosen-light);
+  --accent: light-dark(var(--chosen-light), var(--chosen-dark));
+  --blue: var(--accent);
+  --soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+}
+:root[data-palette]:not([data-palette='blue'])
+  :is(
+    .btn.primary,
+    .dashboard .actions .btn.primary,
+    .overview .done,
+    .tabs .selected,
+    .pager button.active
+  ) {
+  background: var(--brand);
+  color: white;
+}
+:root[data-palette]:not([data-palette='blue']) .primary-nav::before {
+  background: var(--soft);
+}
+:root[data-palette]:not([data-palette='blue']) .primary-nav :is([aria-current], .current) {
+  color: var(--accent);
+}
+:root[data-studio='minimal'] :is(.shell .card, .shell .dock, .shell .topbar::before, .dashboard .face) {
+  box-shadow: none;
+  backdrop-filter: none;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+:root[data-studio='minimal'] .shell :is(.spark, .halo, .radar, .texture) {
+  visibility: hidden;
+}
+:root[data-motion='full']
+  :is(
+    .btn,
+    .icon-btn,
+    .overview button,
+    .launch-tour,
+    .nav-item,
+    .drawer button,
+    .map-tools button
+  ):enabled {
+  transition:
+    scale 0.26s cubic-bezier(0.22, 1.58, 0.48, 1),
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.24s;
+}
+:root[data-motion='full']
+  :is(
+    .btn,
+    .icon-btn,
+    .overview button,
+    .launch-tour,
+    .nav-item,
+    .drawer button,
+    .map-tools button
+  ):enabled:active {
+  scale: 0.94;
+}
+@media (hover: hover) {
+  :root[data-motion='full'] :is(.launch-tour, .tools .icon-btn, .overview button):hover svg {
+    animation: qidi-pop 0.4s ease;
+  }
+}
+@keyframes qidi-pop {
+  45% {
+    transform: translateY(-2px) scale(1.09);
+  }
+}
+.reconnect-box {
+  max-width: 440px;
+  margin: 10vh auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 40px 24px;
+  border-radius: 32px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--float);
+}
+.reconnect-box > svg,
+.empty > svg:first-child {
+  color: var(--accent);
+  background: radial-gradient(circle at 30% 10%, var(--soft), transparent 145%);
+  box-sizing: content-box;
+  padding: 14px;
+  border-radius: 22px;
+}
+.reconnect-box p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+:root[data-motion='full']
+  .shell:not([data-view='walk'], [data-view='campus'], [data-view='warehouse'], [data-view='mapedit'])
+  main
+  > .content {
+  animation: qidi-page 0.34s var(--ease-out);
+}
+@keyframes qidi-page {
+  from {
+    opacity: 0.35;
+    translate: 0 7px;
+  }
+}
+@supports (backdrop-filter: blur(20px)) {
+  :root[data-studio='standard'] .shell .topbar::before {
+    background-image: linear-gradient(115deg, #ffffff16 10%, transparent 44%, #b9cdf409 62%, #ffffff14 90%);
+    box-shadow:
+      inset 0 1px #ffffff44,
+      inset 1px 0 #ffffff12,
+      0 8px 35px #0a214b10;
+  }
+}

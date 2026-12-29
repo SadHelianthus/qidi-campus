@@ -1,0 +1,53 @@
+栖递非商业使用许可 1.0
+Qidi Noncommercial License 1.0
+
+Copyright (c) 2026 Qidi contributors
+
+一、适用范围
+
+本许可适用于著作权人有权授权的栖递原创代码、文档、示例和美术资源。
+第三方组件与素材适用各自的许可，参见 NOTICE.md。本许可不授予商标权，
+也不表示学校、快递企业或其他机构认可使用者的项目。
+
+二、允许的使用
+
+在著作权保护期内，著作权人向任何个人和组织授予全球范围、免费、
+非独占的许可，允许为任何非商业目的使用本项目的全部或部分内容。
+使用方式包括运行、复制、学习、研究、教学、展示、修改、翻译、合并、
+二次开发、部署、提供网络访问以及分享和再分发原版或修改版。
+可以分发源代码或编译后的程序，无须公开自己的修改。
+
+三、商业用途不在授权范围内
+
+商业用途指使用本项目或其中受保护的内容，主要为了取得直接或间接的
+商业利益、报酬或经营优势。无论使用者的组织形式如何，均以实际用途判断。
+下列用途不在本许可范围内。
+
+- 出售、出租、转卖源码、安装包或修改版，包括作为付费毕业设计交付。
+- 收费代部署、商业定制、收费托管或向客户提供付费服务。
+- 集成进商业产品，或用于企业、快递站等的商业经营，即使不单独收取软件费用。
+- 依靠本项目运营广告、会员订阅或其他以营利为目的的服务。
+
+修改、改名、重新打包、只使用部分受保护内容或免费提供入口，
+均不会使原本的商业用途获得授权。
+
+四、分享与再分发
+
+分享或再分发本项目或包含其受保护内容的修改版时，请随附本许可全文
+并保留原有版权声明。接收者依本许可直接取得相同的非商业使用权限。
+任何人均不得依据本许可向他人授予这些内容的商业使用权。
+
+五、其他
+
+本许可不限制使用者依法无须获得许可即可行使的权利。项目按现状提供。
+在适用法律允许的范围内，著作权人不提供任何担保，也不承担因使用
+或无法使用本项目造成的损失。
+
+English summary (the Chinese terms above govern)
+
+Anyone may use, study, modify, host, and redistribute the original or modified
+work for noncommercial purposes, in source or compiled form. Keep copyright
+notices and include this license when redistributing. You need not publish
+your changes. Commercial use, including resale, paid deployment, commercial
+hosting, and use in business operations, is not licensed. Third-party rights
+and statutory exceptions are unaffected. The work is provided as is.
