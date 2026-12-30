@@ -2,7 +2,7 @@
   "name": "qidi-station",
   "private": true,
   "license": "SEE LICENSE IN ../LICENSE",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {

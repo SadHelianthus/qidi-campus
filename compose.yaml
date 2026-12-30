@@ -1,0 +1,26 @@
+services:
+  qidi:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - demo:/app/.data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8787/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [local]
+volumes:
+  demo:
+networks:
+  local:
+    internal: true

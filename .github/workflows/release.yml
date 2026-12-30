@@ -1,0 +1,127 @@
+name: Package
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional new tag (e.g. v6.0.1) to prepare a draft release"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Package ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x64
+          - os: windows-2025
+            platform: windows-x64
+          - os: macos-15
+            platform: macos-arm64
+          - os: macos-15-intel
+            platform: macos-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Shanghai
+      PYTHONUTF8: "1"
+      RUSTUP_TOOLCHAIN: stable
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Check source privacy
+        run: python scripts/check-public.py
+      - name: Prepare Rust and pnpm
+        run: |
+          rustup toolchain install stable --profile minimal
+          npm install --global pnpm@11.25.0
+      - name: Build the local web app
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Build macOS label reader
+        if: runner.os == 'macOS'
+        run: ./scripts/vision.sh
+      - name: Compile and test the release
+        run: |
+          cargo build --locked --release
+          cargo test --locked --release
+      - name: Stage a portable copy, launch it and verify the archive
+        run: python scripts/package.py ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: qidi-${{ matrix.platform }}
+          path: target/packages/
+          if-no-files-found: error
+          compression-level: 0
+
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build the container and verify loopback access
+        run: |
+          docker compose up --build --wait --wait-timeout 90
+          test "$(docker compose port qidi 8787)" = "127.0.0.1:8787"
+          test "$(curl -fsS http://127.0.0.1:8787/api/health)" = '{"app":"qidi-rust"}'
+          curl -fsS http://127.0.0.1:8787/ | grep -q 'id="app"'
+      - name: Stop disposable containers
+        if: always()
+        run: |
+          docker compose logs --tail=30
+          docker compose down --volumes
+
+  draft:
+    if: inputs.tag != '' && github.ref == 'refs/heads/main'
+    needs: [desktop, compose]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: qidi-*
+          path: packages
+          merge-multiple: true
+      - name: Check archives and create a new draft only
+        working-directory: packages
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          if gh release view "$TAG" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo 'Use a new, unpublished version.' >&2
+            exit 1
+          fi
+          archives=( *.dmg *.zip *.tar.gz )
+          test "${#archives[@]}" -eq 4
+          for file in "${archives[@]}"; do [[ "$file" == "qidi-${TAG#v}-"* ]] || exit 1; done
+          for archive in "${archives[@]}"; do
+            sha256sum --check "$archive.sha256"
+          done
+          cat ./*.sha256 > SHA256SUMS
+          gh release create "$TAG" "${archives[@]}" SHA256SUMS --draft --target "$GITHUB_SHA" \
+            --title "栖递 $TAG · 本机体验包" --generate-notes \
+            --notes "仅限非商业使用。请先解压或从磁盘映像复制到可写目录。桌面版未经第三方开发者签名或公证。启动、校验和 Docker 部署见 [使用说明](https://github.com/$GH_REPO/blob/$GITHUB_SHA/docs/DEPLOYMENT.md)。"
