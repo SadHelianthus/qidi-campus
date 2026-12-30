@@ -12,8 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 # Generated assets have a repeatable local source. Review new binaries explicitly.
 IMAGES = {
     "docs/home.png", "docs/campus.png", "docs/student.png", "docs/walk.png",
+    "docs/command.png", "docs/insights.png", "docs/peak.png",
+    "docs/multi.png", "docs/delivery.png", "docs/plan.png", "docs/preview.png",
     "web/public/app-192.png", "web/public/app-512.png", "web/public/sample-waybill.png",
     "web/src/art/collection.png", "web/src/art/collection-night.png",
+}
+WEBP_IMAGES = {
+    "web/public/campus-view.webp", "docs/cover-light.webp", "docs/cover-dark.webp",
+    "docs/library.webp", "docs/warehouse.webp", "docs/shelves.webp",
 }
 MESHES = {"web/public/campus.bin", "web/public/campus-lite.bin"}
 RULES = {
@@ -77,7 +83,7 @@ def check(name, data):
         if b"IDAT" not in labels or labels - {b"IHDR", b"IDAT", b"IEND", b"sRGB", b"gAMA", b"cHRM", b"pHYs"}:
             return "review PNG metadata"
         return
-    if name == "web/public/campus-view.webp":
+    if name in WEBP_IMAGES:
         labels = set(chunks(data, False))
         if not labels & {b"VP8 ", b"VP8L"} or labels - {b"VP8X", b"VP8 ", b"VP8L", b"ICCP", b"ALPH"}:
             return "review WebP metadata"
