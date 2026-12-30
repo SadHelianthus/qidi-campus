@@ -1,5 +1,6 @@
 """Check the staged snapshot before sharing. Does not inspect ignored files or history."""
 import gzip
+import hashlib
 import json
 import re
 import struct
@@ -11,7 +12,7 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 # Generated assets have a repeatable local source. Review new binaries explicitly.
 IMAGES = {
-    "docs/home.png", "docs/campus.png", "docs/student.png", "docs/walk.png",
+    "docs/social.png", "docs/home.png", "docs/campus.png", "docs/student.png", "docs/walk.png",
     "docs/command.png", "docs/insights.png", "docs/peak.png",
     "docs/multi.png", "docs/delivery.png", "docs/plan.png", "docs/preview.png",
     "web/public/app-192.png", "web/public/app-512.png", "web/public/sample-waybill.png",
@@ -19,7 +20,7 @@ IMAGES = {
 }
 WEBP_IMAGES = {
     "web/public/campus-view.webp", "docs/cover-light.webp", "docs/cover-dark.webp",
-    "docs/library.webp", "docs/warehouse.webp", "docs/shelves.webp",
+    "docs/qidi-poster.webp", "docs/library.webp", "docs/warehouse.webp", "docs/shelves.webp",
 }
 MESHES = {"web/public/campus.bin", "web/public/campus-lite.bin"}
 RULES = {
@@ -78,6 +79,11 @@ def check(name, data):
                 or {key for key, _ in pairs} != fields
                 or not all(isinstance(items, list) and numeric_geometry(items) for _, items in pairs)):
             return "review campus geometry fields"
+    if name == "docs/qidi-tour.mp4":
+        # Only this reviewed silent capture of the disposable demo is allowed.
+        if hashlib.sha256(data).hexdigest() != "41ca710c23dae0367bef78f430300e875e7e98d86b7bff3148cb92f291c791d4":
+            return "review new film frames and metadata"
+        return
     if name in IMAGES:
         labels = set(chunks(data, True))
         if b"IDAT" not in labels or labels - {b"IHDR", b"IDAT", b"IEND", b"sRGB", b"gAMA", b"cHRM", b"pHYs"}:

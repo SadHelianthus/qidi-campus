@@ -27,6 +27,7 @@ import WalkMap from './WalkMap.vue'
 import type { warehouseScene } from './warehouseScene'
 import type { createCampus } from './campusScene'
 const emit = defineEmits<{ close: [] }>()
+const assetBase = import.meta.env.BASE_URL
 const documentFullscreen = document.fullscreenEnabled
 const scene = ref<HTMLCanvasElement>(),
   room = ref<HTMLDivElement>(),
@@ -272,12 +273,16 @@ onBeforeUnmount(() => {
           <section class="screen" :class="zone">
             <canvas v-if="zone === 'campus'" ref="scene" @webglcontextlost.prevent="failed = true"></canvas>
             <div v-else-if="zone === 'room'" ref="room" class="room-host"></div>
-            <div v-if="failed" class="poster">
+            <div
+              v-if="failed"
+              class="poster"
+              :style="{ backgroundImage: 'url(' + assetBase + 'campus-view.webp)' }"
+            >
               <b>{{ zone === 'room' ? 'B04 · 12 号位' : '湖北工程学院' }}</b>
             </div>
             <div v-if="zone === 'cards'" :key="index" class="slide">
               <div v-if="index === 3" class="label">
-                <img src="/sample-waybill.png" alt="虚构教学面单" /><i></i>
+                <img :src="assetBase + 'sample-waybill.png'" alt="虚构教学面单" /><i></i>
                 <b><ScanLine :size="20" /> 模拟识别成功　B04-12</b>
               </div>
               <div v-else-if="index === 4" class="pass">
@@ -497,7 +502,8 @@ p {
   place-items: center;
 }
 .poster {
-  background: url('/campus-view.webp') center/cover;
+  background-position: center;
+  background-size: cover;
 }
 .poster b {
   background: #0a1729c9;

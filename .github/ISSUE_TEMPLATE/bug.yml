@@ -1,0 +1,36 @@
+name: 报告问题
+description: 记录可复现的界面、业务流程或启动问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        权限绕过、敏感信息泄露等问题请通过[私密通道](https://github.com/SadHelianthus/qidi-campus/security/advisories/new)报告。请在演示库复现，移除姓名、宿舍、运单号、取件码及密钥，不要上传数据库和真实面单。
+  - type: input
+    id: version
+    attributes:
+      label: 版本与运行环境
+      placeholder: v6.0.1 · Windows 11 · Edge · 便携包
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: 发生位置
+      options:
+        - 官网或免安装体验
+        - 构建、下载或启动
+        - 工作台与校园
+        - 包裹与仓库
+        - 学生取件
+        - 运营与调度
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 从打开页面开始，写下角色、操作步骤、实际表现和预期结果。
+    validations:
+      required: true

@@ -34,10 +34,18 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal
           npm install --global pnpm@11.25.0
+      - name: Check formatting and Rust lints
+        run: |
+          rustup component add rustfmt clippy
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
       - name: Run Rust tests
         run: cargo test --locked
       - name: Build web and server from lockfiles
         run: ./scripts/build.sh
+      - name: Check public UI formatting
+        working-directory: web
+        run: pnpm exec prettier --check src/site src/demo site.html demo.html vite.site.ts tests/site.mjs
       - name: Install headless Chromium and Chinese fonts
         working-directory: web
         run: |

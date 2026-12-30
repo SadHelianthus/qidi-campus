@@ -30,7 +30,7 @@ onMounted(() => {
   })
   observer.observe(frame.value!)
   // Draw the same trees as the 3D scene in a handful of paths. Decoration is optional.
-  fetch('/avenues.json?hbeu5', { signal: abort.signal })
+  fetch(import.meta.env.BASE_URL + 'avenues.json?hbeu5', { signal: abort.signal })
     .then((r) => r.json())
     .then(({ trees }: { trees: number[][] }) => {
       const groups = ['', '', '']

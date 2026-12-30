@@ -48,3 +48,5 @@ test-results/
 *.ovpn
 .npmrc
 .netrc
+
+/web/dist-site/

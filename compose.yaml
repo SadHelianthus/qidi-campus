@@ -18,9 +18,5 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-    networks: [local]
 volumes:
   demo:
-networks:
-  local:
-    internal: true

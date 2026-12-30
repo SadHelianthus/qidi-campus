@@ -25,11 +25,13 @@ let resident:
 export async function preloadCampus(lite: boolean, signal: AbortSignal) {
   if (resident?.lite === lite) return resident
   const [buffer, avenues] = await Promise.all([
-    fetch(lite ? '/campus-lite.bin?hbeu5' : '/campus.bin?hbeu5', { signal }).then((r) => {
+    fetch(import.meta.env.BASE_URL + (lite ? 'campus-lite.bin?hbeu5' : 'campus.bin?hbeu5'), {
+      signal,
+    }).then((r) => {
       if (!r.ok || !r.body) throw new Error('模型加载失败')
       return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     }),
-    fetch('/avenues.json?hbeu5', { signal }).then((r) => r.json()),
+    fetch(import.meta.env.BASE_URL + 'avenues.json?hbeu5', { signal }).then((r) => r.json()),
   ])
   signal.throwIfAborted()
   if (

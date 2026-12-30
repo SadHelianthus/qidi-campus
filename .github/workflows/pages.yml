@@ -1,0 +1,68 @@
+name: Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - docs/**
+      - .github/workflows/pages.yml
+      - scripts/check-public.py
+      - LICENSE
+      - NOTICE.md
+  pull_request:
+    paths:
+      - web/**
+      - docs/**
+      - .github/workflows/pages.yml
+
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-public.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build only the static site
+        working-directory: web
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm run check
+          pnpm run site:build
+      - name: Verify both viewports and reject API traffic
+        working-directory: web
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          pnpm run site:test
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: web/dist-site
+  publish:
+    needs: preview
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish tested static files
+        id: deploy
+        uses: actions/deploy-pages@v5

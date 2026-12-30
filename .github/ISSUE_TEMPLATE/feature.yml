@@ -1,0 +1,17 @@
+name: 功能建议
+description: 提出一个具体的校园取件或开发体验改进
+title: "[建议] "
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 谁在什么场景遇到了困难？
+      description: 请用虚构例子，避免出现个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 希望如何改善？怎样判断改进有效？
+    validations:
+      required: true
