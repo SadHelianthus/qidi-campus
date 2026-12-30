@@ -47,3 +47,15 @@ macOS 上还可运行 `./scripts/test.sh` 验证面单识别和手机联动等�
 - 检查 `git diff --cached` 中的文件及内容。请保留依赖锁文件，排除个人数据库、日志、证书、模型权重和来源不明的地图或图片。
 
 暂存拟提交文件后运行 `python3 scripts/check-public.py`。脚本读取 Git 索引，筛查本机路径、常见凭据、联系方式和图片元数据。不检查旧提交，也不能识别图片中的文字，请逐张人工核对。
+
+## 官网与免登录演示
+
+在 web 目录安装前端依赖和 Playwright Chromium 后，执行下列命令。测试会自行启动临时预览服务。最后一行用于手动浏览，打开 Vite 输出的地址并保留 `/qidi-campus/` 子路径。
+
+```sh
+pnpm run site:build
+pnpm run site:test
+pnpm run site:preview
+```
+
+静态站只发布 `web/dist-site`，使用内置示例，不能访问 `/api` 或引入管理端会话。更新短片时先完整检查是否含有真实身份、业务凭证、通知或私密元数据，审核通过后同步更新 `scripts/check-public.py` 中的文件摘要。发布工作流与完整本地版构建分离。

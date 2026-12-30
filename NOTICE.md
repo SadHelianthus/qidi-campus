@@ -22,3 +22,7 @@
 | 可选本地推理与语音 | [Qwen2.5 1.5B Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)、[llama.cpp](https://github.com/ggml-org/llama.cpp)、[whisper.cpp](https://github.com/ggml-org/whisper.cpp) 与[语音模型](https://huggingface.co/ggerganov/whisper.cpp) |
 
 源码包不附带第三方推理引擎、模型权重、预装依赖或 macOS 系统框架。可选组件由用户运行对应脚本时从上游获取，下载地址和预期校验值见 [install-ai.sh](scripts/install-ai.sh) 和 [build-voice.sh](scripts/build-voice.sh)。
+
+## 官网与短片
+
+官网和短片复用上方注明的校园模型及教学示例。宣传片由本项目界面与模拟场景录制，只有画面和字幕。网站使用浏览器内样例数据，不接入实际驿站。桌面体验包附带第三方组件的许可与声明汇编 THIRD-PARTY.txt。项目许可不改变第三方权利。

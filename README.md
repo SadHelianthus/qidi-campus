@@ -7,13 +7,17 @@
 
 <div align="center">
 
-[快速启动](#快速启动)　·　[下载 v6.0.0](https://github.com/SadHelianthus/qidi-campus/releases/tag/v6.0.0)　·　[非商业许可](LICENSE)
+[官网](https://sadhelianthus.github.io/qidi-campus/) · [在线体验](https://sadhelianthus.github.io/qidi-campus/demo.html) · [下载](https://github.com/SadHelianthus/qidi-campus/releases/latest) · [English](README.en.md)
 
-**Rust　·　SQLite　·　Vue　·　Three.js**
+[![自动检查](https://github.com/SadHelianthus/qidi-campus/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/SadHelianthus/qidi-campus/actions/workflows/check.yml)　[快速启动](#快速启动) · [非商业许可](LICENSE)
 
 </div>
 
 **栖递 Qidi** 是我在湖北工程学院完成的毕业设计。在这座三维校园里，学生可以规划课间取件路线，站员可以定位包裹，站长可以模拟六个驿站如何分担高峰期的到件压力。
+
+后端采用 Rust、Axum 和 SQLite，前端使用 Vue、TypeScript 与 Three.js。在线体验使用浏览器内的模拟数据，无需安装或登录。
+
+**[观看 52 秒实机短片](https://sadhelianthus.github.io/qidi-campus/qidi-tour.mp4)**　·　[进入九幕互动演示](https://sadhelianthus.github.io/qidi-campus/demo.html#tour)
 
 ## 体验路线
 
@@ -82,6 +86,12 @@
 
 ## 快速启动
 
+- **直接体验**　[漫游校园](https://sadhelianthus.github.io/qidi-campus/demo.html#campus) · [定位包裹](https://sadhelianthus.github.io/qidi-campus/demo.html#warehouse) · [学生取件](https://sadhelianthus.github.io/qidi-campus/demo.html#student) · [高峰调度](https://sadhelianthus.github.io/qidi-campus/demo.html#dispatch)
+- **完整本机版**　[选择系统和下载包](https://github.com/SadHelianthus/qidi-campus/releases/latest)，按[部署指南](docs/DEPLOYMENT.md)校验并启动。桌面体验包未经开发者签名或 Apple 公证。
+- **Docker Compose**　在完整源码目录执行 `docker compose up --build -d --wait`，通过本机 8787 端口访问。
+
+### 从源码构建
+
 在 macOS 或 Linux 上准备稳定版 Rust（2024 edition）、C/C++ 构建工具、Node.js 24 和 pnpm 11.25.0。macOS 还需要含 Swift 编译器的 Xcode 命令行工具。
 
 ```sh
@@ -89,7 +99,7 @@ git clone https://github.com/SadHelianthus/qidi-campus.git
 cd qidi-campus
 ```
 
-在项目根目录构建并启动。如果已下载[源码压缩包](https://github.com/SadHelianthus/qidi-campus/releases/tag/v6.0.0)，解压后从这一步开始。
+在项目根目录构建并启动。如果已下载[源码压缩包](https://github.com/SadHelianthus/qidi-campus/releases/latest)，解压后从这一步开始。
 
 ```sh
 ./scripts/build.sh
@@ -111,6 +121,12 @@ cd qidi-campus
 请先通过安全方式设置环境变量 `QIDI_ADMIN_PASSWORD`，再运行 `./bin/qidi --no-demo`。首次初始化后清除该变量。独立库默认位于 `.data/private.sqlite3`，详情见[安全说明](SECURITY.md)。
 
 </details>
+
+## 技术文档
+
+[架构与时序图](docs/ARCHITECTURE.md) · [数据库与 ER 图](docs/DATABASE.md) · [接口示例](docs/API.md) · [校园建模](docs/CAMPUS.md) · [路线与调度](docs/ALGORITHMS.md) · [部署](docs/DEPLOYMENT.md)
+
+[更新记录](CHANGELOG.md) · [后续方向](ROADMAP.md) · [讨论区](https://github.com/SadHelianthus/qidi-campus/discussions) · [问题反馈](https://github.com/SadHelianthus/qidi-campus/issues/new/choose) · [私密漏洞报告](SECURITY.md)
 
 ## 开发和可选功能
 
