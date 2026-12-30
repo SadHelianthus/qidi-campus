@@ -1,47 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ChartNoAxesCombined, CloudRain, Sun, RotateCcw } from '@lucide/vue'
-import { interval, routeKey, simulate, slots, type Distances } from '../dispatchLab'
-import { sitePoint, roadBetween } from '../deliveryRoute'
+import { interval, slots } from '../dispatchLab'
 import Campus from './Campus.vue'
-import { sites } from './fixtures'
+import { scenario } from './scenario'
 
-// Travel constraints are measured along the same campus roads as the student map.
-const distances: Distances = new Map()
-for (const a of sites)
-  for (const b of sites) {
-    if (a.id >= b.id) continue
-    const points = roadBetween(sitePoint(a.id), sitePoint(b.id))
-    if (points.length < 2) continue
-    const meters = Math.ceil(
-      points.reduce(
-        (sum, [x, z], i) => sum + (i ? Math.hypot(x - points[i - 1][0], z - points[i - 1][1]) : 0),
-        0,
-      ),
-    )
-    distances.set(routeKey(a.id, b.id), meters)
-    distances.set(routeKey(b.id, a.id), meters)
-  }
 const rain = ref(false)
 const volume = ref(400)
 const absence = ref(0)
 const slot = ref(slots)
 const optimized = ref(true)
-const run = computed(() =>
-  simulate(
-    sites,
-    {
-      volume: volume.value,
-      growth: 0,
-      absence: absence.value,
-      rain: rain.value,
-      closed: 0,
-      carrier: '申通快递',
-    },
-    distances,
-    { maxMeters: 2400, sameArea: false, accepts: {} },
-  ),
-)
+const run = computed(() => scenario(volume.value, absence.value, rain.value))
 const before = computed(() => run.value.before[slot.value])
 const after = computed(() => run.value.after[slot.value])
 const frame = computed(() => (optimized.value ? after.value : before.value))
