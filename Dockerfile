@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS web
+FROM node:26-bookworm-slim AS web
 WORKDIR /build/web
 RUN npm install -g pnpm@11.25.0
 COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml ./
